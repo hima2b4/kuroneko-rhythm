@@ -50,7 +50,12 @@
         -webkit-tap-highlight-color: transparent;
         touch-action: manipulation;
         overscroll-behavior: none;
+        /* iPadの長押しで文字選択・コールアウトが出て、ヒント文などをドラッグしてしまうのを防ぐ */
+        -webkit-touch-callout: none;
+        -webkit-user-select: none;
+        user-select: none;
       }
+      img { -webkit-user-drag: none; }
       .wrap {
         max-width: 620px;
         margin: 0 auto;
@@ -1473,6 +1478,8 @@
       /* ================= 入力 ================= */
       function pressStart() { holding = true; doTap(); }
       function pressEnd() { holding = false; }
+      // 長押しメニュー（コンテキストメニュー）も出さない
+      document.addEventListener("contextmenu", function (e) { e.preventDefault(); });
       lane.addEventListener("pointerdown", function (e) { e.preventDefault(); pressStart(); });
       tapBtn.addEventListener("pointerdown", function (e) { e.preventDefault(); pressStart(); });
       window.addEventListener("pointerup", pressEnd);
